@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - ".apollo-recycler-import.parts/**"
+      - ".github/workflows/import-source.yml"
 permissions:
   contents: write
 jobs:
@@ -18,7 +19,8 @@ jobs:
           set -euo pipefail
           cat .apollo-recycler-import.parts/part* > /tmp/apollo-source.b64
           base64 --decode /tmp/apollo-source.b64 > /tmp/apollo-source.tar.gz
-          tar -tzf /tmp/apollo-source.tar.gz | grep -q '^src/main/java/'
+          tar -tzf /tmp/apollo-source.tar.gz > /tmp/apollo-source.list
+          grep -q '^src/main/java/' /tmp/apollo-source.list
           tar -xzf /tmp/apollo-source.tar.gz -C .
           rm -rf .apollo-recycler-import.parts
           rm -f .github/workflows/import-source.yml
