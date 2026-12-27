@@ -1,0 +1,51 @@
+name: Apollo Recycler CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: apollo-recycler-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build on Java 21
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x ./gradlew
+
+      - name: Build mod
+        run: ./gradlew --no-daemon clean build
+
+      - name: Verify mod JAR exists
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f build/libs/apollo-recycler-${{ vars.MOD_VERSION || '1.2.0' }}.jar || find build/libs -maxdepth 1 -type f -name 'apollo-recycler-*.jar' ! -name '*-sources.jar' -print -quit | grep -q .
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Apollo-Recycler-${{ github.sha }}
+          path: |
+            build/libs/apollo-recycler-*.jar
+          if-no-files-found: error
+          retention-days: 14
