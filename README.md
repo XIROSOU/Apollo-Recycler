@@ -42,6 +42,10 @@
 
 Готовый JAR появится в `build/libs/`.
 
+### Сторонние зависимости и лицензии
+
+Информация о сторонней зависимости Just Hammers и её лицензии приведена в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Это уведомление не заменяет проверку совместимости лицензий перед публичным распространением.
+
 ### Статус
 
 Текущая версия проекта: **1.2.0**.
@@ -85,6 +89,10 @@ JDK 21 is required. The Gradle Wrapper downloads Gradle and Just Hammers 21.8.3 
 ```
 
 The built JAR will be available in `build/libs/`.
+
+### Third-party dependencies and licensing
+
+See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for information about the Just Hammers dependency and its license. This notice does not replace a license-compatibility review before public distribution.
 
 ### Status
 
