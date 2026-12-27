@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "apollo_recycler:magnet",
+    "apollo_recycler:extractor",
+    "apollo_recycler:auto_smelt",
+    "apollo_recycler:durability",
+    "apollo_recycler:greed"
+  ]
+}

@@ -20,7 +20,7 @@
 - Java **21**
 - Fabric Loader **0.17.3** или новее
 - Fabric API **0.136.1+1.21.8** или совместимая версия
-- [Just Hammers](https://github.com/nanite/JustHammers) **21.8.3**
+- [Just Hammers](https://modrinth.com/mod/just-hammers) **21.8.3**
 
 ### Установка
 
@@ -30,7 +30,17 @@
 4. Поместите файл Apollo Recycler в папку `mods`.
 5. Запустите игру.
 
-> Just Hammers является отдельным модом и должен быть установлен отдельно. Его JAR-файл не распространяется вместе с Apollo Recycler в этом репозитории.
+> Just Hammers является отдельным модом и должен быть установлен отдельно. Его JAR-файл не распространяется вместе с Apollo Recycler.
+
+### Сборка из исходников
+
+Требуется JDK 21. Gradle Wrapper автоматически загрузит Gradle и зависимость Just Hammers 21.8.3 из Modrinth Maven.
+
+```bash
+./gradlew build
+```
+
+Готовый JAR появится в `build/libs/`.
 
 ### Статус
 
@@ -54,7 +64,7 @@
 - Java **21**
 - Fabric Loader **0.17.3** or newer
 - Fabric API **0.136.1+1.21.8** or compatible
-- [Just Hammers](https://github.com/nanite/JustHammers) **21.8.3**
+- [Just Hammers](https://modrinth.com/mod/just-hammers) **21.8.3**
 
 ### Installation
 
@@ -64,7 +74,17 @@
 4. Put the Apollo Recycler JAR into your `mods` folder.
 5. Launch the game.
 
-> Just Hammers is a separate mod and must be installed independently. Its JAR is not bundled or redistributed in this repository.
+> Just Hammers is a separate mod and must be installed independently. Its JAR is not bundled or redistributed with Apollo Recycler.
+
+### Building from source
+
+JDK 21 is required. The Gradle Wrapper downloads Gradle and Just Hammers 21.8.3 from the Modrinth Maven repository.
+
+```bash
+./gradlew build
+```
+
+The built JAR will be available in `build/libs/`.
 
 ### Status
 

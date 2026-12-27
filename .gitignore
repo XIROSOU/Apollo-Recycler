@@ -18,7 +18,7 @@ backups/
 *.dump
 *.log
 
-# Local dependency binaries (install dependencies separately)
+# Local dependency binaries (downloaded by Gradle from Modrinth)
 libs/*.jar
 
 # OS metadata

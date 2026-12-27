@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "apollo_recycler",
+  "version": "${version}",
+  "name": "Apollo Recycler",
+  "description": "Auto-smelts drops from Just Hammers with Fortune preservation and Silk Touch priority.",
+  "authors": [
+    "Apollo"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.apollorecycler.ApolloRecycler"
+    ],
+    "client": [
+      "com.apollorecycler.ApolloRecyclerClient"
+    ]
+  },
+  "mixins": [
+    "apollo_recycler.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.17.3",
+    "minecraft": "~1.21.8",
+    "java": ">=21",
+    "fabric-api": ">=0.136.1",
+    "justhammers": "*"
+  },
+  "icon": "assets/apollo_recycler/icon.png"
+}

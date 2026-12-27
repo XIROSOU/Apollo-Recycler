@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.apollorecycler.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "refmap": "apollo_recycler.refmap.json",
+  "mixins": [
+    "HammerItemMixin",
+    "BlockDropsMixin",
+    "ItemStackMixin",
+    "BlockExperienceMixin",
+    "AnvilScreenHandlerMixin",
+    "ForgingPlayerAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
