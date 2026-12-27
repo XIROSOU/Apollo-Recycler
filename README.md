@@ -32,6 +32,10 @@
 
 > Just Hammers является отдельным модом и должен быть установлен отдельно. Его JAR-файл не распространяется вместе с Apollo Recycler.
 
+### История изменений
+
+Полный список изменений: [CHANGELOG.md](CHANGELOG.md).
+
 ### Сборка из исходников
 
 Требуется JDK 21. Gradle Wrapper автоматически загрузит Gradle и зависимость Just Hammers 21.8.3 из Modrinth Maven.
@@ -83,6 +87,10 @@ Telegram: [@XIROSOU](https://t.me/XIROSOU)
 5. Launch the game.
 
 > Just Hammers is a separate mod and must be installed independently. Its JAR is not bundled or redistributed with Apollo Recycler.
+
+### Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for the full version history.
 
 ### Building from source
 
