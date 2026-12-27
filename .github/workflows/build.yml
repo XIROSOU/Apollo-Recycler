@@ -41,6 +41,7 @@ jobs:
           set -euo pipefail
           JAR="build/libs/apollo-recycler-1.2.0.jar"
           test -s "$JAR"
+          test -s "LICENSE"
           python3 - "$JAR" <<'PY'
           import json, sys, zipfile
           jar = sys.argv[1]
@@ -63,9 +64,14 @@ jobs:
               mod = json.loads(z.read("fabric.mod.json"))
               assert mod["id"] == "apollo_recycler", mod
               assert mod["version"] == "1.2.0", mod
+              assert mod["license"] == "GPL-3.0-only", mod
               assert mod["depends"]["minecraft"] == "~1.21.8", mod
               assert mod["depends"]["java"] == ">=21", mod
-          print("JAR structure and Fabric metadata verified.")
+          with open("LICENSE", encoding="utf-8") as f:
+              license_text = f.read()
+          assert "GNU GENERAL PUBLIC LICENSE" in license_text
+          assert "Version 3, 29 June 2007" in license_text
+          print("JAR structure, Fabric metadata, and GPL-3.0-only license verified.")
           PY
           sha256sum "$JAR"
 
