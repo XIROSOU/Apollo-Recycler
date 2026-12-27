@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build on Java 21
+    name: Build and verify on Java 21
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
@@ -35,17 +35,46 @@ jobs:
       - name: Build mod
         run: ./gradlew --no-daemon clean build
 
-      - name: Verify mod JAR exists
+      - name: Verify mod JAR contents and metadata
         shell: bash
         run: |
           set -euo pipefail
-          test -f build/libs/apollo-recycler-${{ vars.MOD_VERSION || '1.2.0' }}.jar || find build/libs -maxdepth 1 -type f -name 'apollo-recycler-*.jar' ! -name '*-sources.jar' -print -quit | grep -q .
+          JAR="build/libs/apollo-recycler-1.2.0.jar"
+          test -s "$JAR"
+          python3 - "$JAR" <<'PY'
+          import json, sys, zipfile
+          jar = sys.argv[1]
+          required = [
+              "fabric.mod.json",
+              "apollo_recycler.mixins.json",
+              "com/apollorecycler/ApolloRecycler.class",
+              "com/apollorecycler/ApolloRecyclerClient.class",
+              "com/apollorecycler/mixin/HammerItemMixin.class",
+              "assets/apollo_recycler/lang/ru_ru.json",
+              "assets/apollo_recycler/icon.png",
+              "data/apollo_recycler/enchantment/auto_smelt.json",
+              "data/apollo_recycler/enchantment/extractor.json",
+          ]
+          with zipfile.ZipFile(jar) as z:
+              names = set(z.namelist())
+              missing = [name for name in required if name not in names]
+              if missing:
+                  raise SystemExit("Missing JAR entries: " + ", ".join(missing))
+              mod = json.loads(z.read("fabric.mod.json"))
+              assert mod["id"] == "apollo_recycler", mod
+              assert mod["version"] == "1.2.0", mod
+              assert mod["depends"]["minecraft"] == "~1.21.8", mod
+              assert mod["depends"]["java"] == ">=21", mod
+          print("JAR structure and Fabric metadata verified.")
+          PY
+          sha256sum "$JAR"
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: Apollo-Recycler-${{ github.sha }}
           path: |
-            build/libs/apollo-recycler-*.jar
+            build/libs/apollo-recycler-1.2.0.jar
+            build/libs/apollo-recycler-1.2.0-sources.jar
           if-no-files-found: error
           retention-days: 14
