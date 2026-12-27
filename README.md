@@ -46,6 +46,10 @@
 
 Информация о сторонней зависимости Just Hammers и её лицензии приведена в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Это уведомление не заменяет проверку совместимости лицензий перед публичным распространением.
 
+### Контакты
+
+Telegram: [@XIROSOU](https://t.me/XIROSOU)
+
 ### Статус
 
 Текущая версия проекта: **1.2.0**.
@@ -93,6 +97,10 @@ The built JAR will be available in `build/libs/`.
 ### Third-party dependencies and licensing
 
 See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for information about the Just Hammers dependency and its license. This notice does not replace a license-compatibility review before public distribution.
+
+### Contact
+
+Telegram: [@XIROSOU](https://t.me/XIROSOU)
 
 ### Status
 
