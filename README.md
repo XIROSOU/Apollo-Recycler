@@ -46,9 +46,9 @@
 
 Готовый JAR появится в `build/libs/`.
 
-### Сторонние зависимости и лицензии
+### Лицензия
 
-Информация о сторонней зависимости Just Hammers и её лицензии приведена в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Это уведомление не заменяет проверку совместимости лицензий перед публичным распространением.
+Apollo Recycler распространяется на условиях **GNU GPL-3.0-only**. Полный текст лицензии находится в файле [LICENSE](LICENSE). Информация о Just Hammers приведена в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ### Контакты
 
@@ -102,9 +102,9 @@ JDK 21 is required. The Gradle Wrapper downloads Gradle and Just Hammers 21.8.3 
 
 The built JAR will be available in `build/libs/`.
 
-### Third-party dependencies and licensing
+### License
 
-See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for information about the Just Hammers dependency and its license. This notice does not replace a license-compatibility review before public distribution.
+Apollo Recycler is distributed under the **GNU GPL-3.0-only**. See [LICENSE](LICENSE) for the full license text. Information about Just Hammers is available in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ### Contact
 
