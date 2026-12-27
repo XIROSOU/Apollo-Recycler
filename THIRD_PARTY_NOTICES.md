@@ -2,16 +2,20 @@
 
 ## Русский
 
-**Just Hammers** — отдельный мод, с которым интегрируется Apollo Recycler.
+**Apollo Recycler** распространяется на условиях **GNU GPL-3.0-only**. Полный текст лицензии находится в файле [LICENSE](LICENSE).
+
+**Just Hammers** — отдельный мод, с которым Apollo Recycler интегрируется.
 
 - Проект: https://modrinth.com/mod/just-hammers
 - Исходный код: https://github.com/nanite/JustHammers
 - Указанная лицензия Just Hammers: **GPL-3.0-only**.
 - Apollo Recycler не включает JAR-файл Just Hammers в свой репозиторий или сборку. Just Hammers необходимо установить отдельно.
 
-Это уведомление фиксирует стороннюю зависимость и не предоставляет дополнительных прав на Just Hammers, не заменяет его лицензию и не является юридическим заключением о совместимости лицензий. Перед публичным распространением Apollo Recycler необходимо отдельно проверить условия лицензирования проекта с учётом этой зависимости.
+Apollo Recycler использует Mixin-интеграцию с Just Hammers. Выбор GPL-3.0-only для Apollo Recycler сделан как консервативный вариант лицензирования совместной интеграции. Это описание не является юридическим заключением; для коммерческого распространения или спорных случаев стоит получить профессиональную юридическую оценку.
 
 ## English
+
+**Apollo Recycler** is distributed under the **GNU GPL-3.0-only**. The full license text is provided in [LICENSE](LICENSE).
 
 **Just Hammers** is a separate mod that Apollo Recycler integrates with.
 
@@ -20,4 +24,4 @@
 - License indicated for Just Hammers: **GPL-3.0-only**.
 - Apollo Recycler does not include the Just Hammers JAR in this repository or its build. Just Hammers must be installed separately.
 
-This notice documents the third-party dependency. It does not grant additional rights to Just Hammers, replace its license, or constitute a legal determination of license compatibility. The licensing terms for Apollo Recycler should be reviewed separately before public distribution, taking this dependency into account.
+Apollo Recycler uses Mixin integration with Just Hammers. Choosing GPL-3.0-only for Apollo Recycler is a conservative licensing approach for this combined integration. This notice is not a legal opinion; obtain professional legal review for commercial distribution or disputed cases.
